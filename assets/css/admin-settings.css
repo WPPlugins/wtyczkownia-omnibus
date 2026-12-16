@@ -1,0 +1,345 @@
+/*
+ * Wtyczkownia admin style - the same in every Wtyczkownia plugin (header, tabs, section cards, PRO box).
+ * Keep in sync with wtyczkownia-inpost/assets/css/admin-settings.css.
+ *
+ * Everything is scoped to .wtyczk-wrap - our container around the plugin's own fields.
+ * WordPress / WooCommerce elements outside it (tabs, links, "Save changes") are not touched,
+ * and inside it native controls keep the WordPress look; only layout is added.
+ *
+ * WooCommerce prints each section as  <h2> + <div id="…-description"> + <table class="form-table">;
+ * these three siblings are drawn as one card.
+ */
+
+.wtyczk-wrap {
+	--wz-line: #dcdcde;
+	--wz-soft: #f6f7f7;
+	--wz-muted: #646970;
+	--wz-accent: #ff5a00;
+	--wz-pad: 20px;
+	max-width: 880px;
+	margin-top: 12px;
+}
+
+/* Lists and detail screens need more room than a settings form. */
+.wtyczk-wrap.wtyczk-wrap--wide {
+	max-width: 1180px;
+}
+
+/* ---------------------------------------------------------------- header */
+
+.wtyczk-wrap .wtyczk-head {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 16px var(--wz-pad);
+	background: #fff;
+	border: 1px solid var(--wz-line);
+	border-radius: 8px;
+}
+
+.wtyczk-wrap .wtyczk-head__icon {
+	flex: none;
+	width: 40px;
+	height: 40px;
+	border-radius: 10px;
+}
+
+.wtyczk-wrap .wtyczk-head > div {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.wtyczk-wrap .wtyczk-head__title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.wtyczk-wrap .wtyczk-head__meta {
+	margin: 2px 0 0;
+	color: var(--wz-muted);
+	font-size: 12px;
+}
+
+.wtyczk-wrap .wtyczk-head__badge {
+	padding: 1px 7px;
+	border-radius: 4px;
+	background: var(--wz-soft);
+	color: var(--wz-muted);
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.6;
+}
+
+.wtyczk-wrap .wtyczk-head__badge--pro {
+	background: #1d2327;
+	color: #fff;
+}
+
+/* WooCommerce styles every <nav> in #mainform (margin: 0 -30px 24px): reset ours. */
+#mainform .wtyczk-wrap nav.wtyczk-head__links {
+	margin: 0;
+}
+
+#mainform .wtyczk-wrap nav.wtyczk-tabs {
+	margin: 16px 0 0;
+}
+
+.wtyczk-wrap .wtyczk-head__links {
+	display: flex;
+	flex: none;
+	gap: 16px;
+	font-size: 13px;
+}
+
+.wtyczk-wrap .wtyczk-head__links a {
+	text-decoration: none;
+}
+
+.wtyczk-wrap .wtyczk-head__links a:hover {
+	text-decoration: underline;
+}
+
+/* ---------------------------------------------------------------- section switcher (free / PRO) */
+
+.wtyczk-wrap .wtyczk-tabs {
+	display: flex;
+	gap: 0;
+	margin: 16px 0 0;
+	border-bottom: 1px solid var(--wz-line);
+}
+
+.wtyczk-wrap .wtyczk-tabs a {
+	margin-bottom: -1px;
+	padding: 10px 14px;
+	border-bottom: 2px solid transparent;
+	color: var(--wz-muted);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.wtyczk-wrap .wtyczk-tabs a:hover {
+	color: #1d2327;
+}
+
+.wtyczk-wrap .wtyczk-tabs a:focus {
+	box-shadow: none;
+	outline: 2px solid var(--wz-accent);
+	outline-offset: -2px;
+}
+
+.wtyczk-wrap .wtyczk-tabs a.is-active {
+	border-bottom-color: var(--wz-accent);
+	color: #1d2327;
+}
+
+/* ---------------------------------------------------------------- section cards */
+
+.wtyczk-wrap > h2 {
+	margin: 20px 0 0;
+	padding: 16px var(--wz-pad) 4px;
+	background: #fff;
+	border: 1px solid var(--wz-line);
+	border-bottom: 0;
+	border-radius: 8px 8px 0 0;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.wtyczk-wrap > h2 + div[id$="-description"] {
+	padding: 0 var(--wz-pad) 2px;
+	background: #fff;
+	border-left: 1px solid var(--wz-line);
+	border-right: 1px solid var(--wz-line);
+	color: var(--wz-muted);
+}
+
+.wtyczk-wrap > h2 + div[id$="-description"] p {
+	max-width: 680px;
+	margin: 0 0 8px;
+}
+
+.wtyczk-wrap > table.form-table {
+	margin: 0;
+	background: #fff;
+	border: 1px solid var(--wz-line);
+	border-top: 0;
+	border-collapse: separate;
+	border-radius: 0 0 8px 8px;
+}
+
+.wtyczk-wrap > table.form-table th,
+.wtyczk-wrap > table.form-table td {
+	padding-top: 12px;
+	padding-bottom: 12px;
+}
+
+.wtyczk-wrap > table.form-table th {
+	width: 210px;
+	padding-left: var(--wz-pad);
+	padding-right: 12px;
+}
+
+.wtyczk-wrap > table.form-table td {
+	padding-right: var(--wz-pad);
+}
+
+/* Fields line up: one width for text-like fields and selects */
+.wtyczk-wrap .form-table td input[type="text"],
+.wtyczk-wrap .form-table td input[type="email"],
+.wtyczk-wrap .form-table td input[type="password"],
+.wtyczk-wrap .form-table td select:not([multiple]),
+.wtyczk-wrap .form-table td .select2-container {
+	width: 100% !important;
+	max-width: 400px;
+}
+
+.wtyczk-wrap .form-table td textarea {
+	width: 100% !important;
+	max-width: 560px;
+}
+
+.wtyczk-wrap .form-table td input[type="number"],
+.wtyczk-wrap .form-table td input[type="time"] {
+	width: 110px !important;
+}
+
+.wtyczk-wrap .form-table td fieldset li {
+	margin-bottom: 6px;
+}
+
+.wtyczk-wrap .form-table td .description {
+	max-width: 560px;
+}
+
+/* ---------------------------------------------------------------- "get PRO" box (free only) */
+
+.wtyczk-wrap .wtyczkownia-pro-box {
+	display: flex;
+	gap: 20px;
+	align-items: center;
+	justify-content: space-between;
+	margin: 20px 0 0;
+	padding: 18px var(--wz-pad);
+	background: #1d2327;
+	color: #fff;
+	border-radius: 8px;
+}
+
+.wtyczk-wrap .wtyczkownia-pro-box strong {
+	display: block;
+	margin-bottom: 4px;
+	font-size: 15px;
+}
+
+.wtyczk-wrap .wtyczkownia-pro-box p {
+	max-width: 640px;
+	margin: 0 0 10px;
+	color: #c3c4c7;
+}
+
+.wtyczk-wrap .wtyczkownia-pro-box ul {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 2px 24px;
+}
+
+.wtyczk-wrap .wtyczkownia-pro-box {
+	flex-wrap: wrap;
+}
+
+.wtyczk-wrap .wtyczkownia-pro-box__text {
+	flex: 1 1 420px;
+	min-width: 0;
+}
+
+.wtyczk-wrap .wtyczkownia-pro-box li {
+	color: #fff;
+}
+
+.wtyczk-wrap .wtyczkownia-pro-box__cta {
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	gap: 8px;
+	align-items: center;
+}
+
+.wtyczk-wrap a.wtyczkownia-pro-link {
+	color: #c3c4c7;
+	font-size: 12px;
+}
+
+.wtyczk-wrap a.wtyczkownia-pro-link:hover {
+	color: #fff;
+}
+
+.wtyczk-wrap .wtyczkownia-pro-box ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.wtyczk-wrap .wtyczkownia-pro-box li {
+	position: relative;
+	margin: 3px 0;
+	padding-left: 16px;
+	color: #c3c4c7;
+}
+
+.wtyczk-wrap .wtyczkownia-pro-box li::before {
+	content: "";
+	position: absolute;
+	top: 7px;
+	left: 0;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--wz-accent);
+}
+
+.wtyczk-wrap a.wtyczkownia-pro-btn {
+	flex: none;
+	padding: 8px 16px;
+	border-radius: 4px;
+	background: var(--wz-accent);
+	color: #fff;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.wtyczk-wrap a.wtyczkownia-pro-btn:hover {
+	background: #fff;
+	color: #1d2327;
+}
+
+/* ---------------------------------------------------------------- small screens */
+
+@media (max-width: 782px) {
+	.wtyczk-wrap .wtyczk-head {
+		flex-wrap: wrap;
+	}
+
+	.wtyczk-wrap .wtyczk-head__links {
+		width: 100%;
+	}
+
+	.wtyczk-wrap > table.form-table th,
+	.wtyczk-wrap > table.form-table td {
+		padding-left: var(--wz-pad);
+	}
+
+	.wtyczk-wrap .wtyczkownia-pro-box {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.wtyczk-wrap .wtyczkownia-pro-box__cta {
+		align-items: flex-start;
+	}
+}

@@ -1,0 +1,239 @@
+/*
+ * Omnibus: products list, price history of one product, the box in the product.
+ * Header, tabs and cards come from admin-settings.css (shared Wtyczkownia style).
+ */
+
+/* ---------------------------------------------------------------- cards (same look as the settings sections) */
+
+.wtyczk-wrap .wtyo-card {
+	margin: 20px 0 0;
+	padding: 16px var(--wz-pad);
+	background: #fff;
+	border: 1px solid var(--wz-line);
+	border-radius: 8px;
+}
+
+.wtyczk-wrap .wtyo-card__title {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 12px;
+	padding: 0;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.wtyczk-wrap .wtyo-back {
+	margin: 16px 0 0;
+}
+
+.wtyczk-wrap .wtyo-back a {
+	text-decoration: none;
+}
+
+/* ---------------------------------------------------------------- notices (under the tabs) */
+
+.wtyczk-wrap > .notice,
+.wtyczk-wrap > .updated,
+.wtyczk-wrap > .error {
+	margin: 20px 0 0;
+}
+
+/* ---------------------------------------------------------------- list */
+
+.wtyczk-wrap .wtyo-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin-bottom: 14px;
+}
+
+.wtyczk-wrap .wtyo-filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0;
+}
+
+.wtyczk-wrap .wtyo-filters a {
+	padding: 4px 10px;
+	border: 1px solid var(--wz-line);
+	border-radius: 999px;
+	color: var(--wz-muted);
+	font-size: 12px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.wtyczk-wrap .wtyo-filters a:hover {
+	color: #1d2327;
+}
+
+.wtyczk-wrap .wtyo-filters a.is-active {
+	border-color: #1d2327;
+	background: #1d2327;
+	color: #fff;
+}
+
+.wtyczk-wrap .wtyo-filters .count {
+	opacity: .7;
+	font-weight: 400;
+}
+
+.wtyczk-wrap .wtyo-search {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.wtyczk-wrap .wtyo-search input[type="search"] {
+	min-width: 240px;
+}
+
+.wtyczk-wrap .wtyo-table-wrap {
+	overflow-x: auto;
+}
+
+.wtyczk-wrap .wtyo-table {
+	border: 1px solid var(--wz-line);
+	border-radius: 6px;
+	box-shadow: none;
+}
+
+.wtyczk-wrap .wtyo-table th {
+	color: var(--wz-muted);
+	font-weight: 600;
+}
+
+.wtyczk-wrap .wtyo-table td {
+	vertical-align: middle;
+}
+
+.wtyczk-wrap .wtyo-table .row-title {
+	font-weight: 600;
+}
+
+.wtyczk-wrap .wtyo-empty {
+	padding: 28px 10px;
+	color: var(--wz-muted);
+	text-align: center;
+}
+
+.wtyczk-wrap .wtyo-pages {
+	margin-top: 12px;
+}
+
+.wtyo-muted {
+	color: #646970;
+}
+
+/* ---------------------------------------------------------------- labels */
+
+.wtyo-status {
+	display: inline-block;
+	padding: 1px 8px;
+	border-radius: 4px;
+	background: #f0f0f1;
+	color: #1d2327;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.8;
+	white-space: nowrap;
+}
+
+.wtyo-status--sale { background: #ffe5d6; color: #8a3200; }
+.wtyo-status--lowest { background: #d1f2d9; color: #135e24; }
+.wtyo-status--check { background: #fff3cd; color: #6b4e00; }
+
+/* ---------------------------------------------------------------- price history */
+
+.wtyczk-wrap .wtyo-result {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 40px;
+	margin: 0 0 12px;
+}
+
+.wtyczk-wrap .wtyo-result div {
+	min-width: 120px;
+}
+
+.wtyczk-wrap .wtyo-result dt {
+	color: var(--wz-muted);
+	font-size: 12px;
+}
+
+.wtyczk-wrap .wtyo-result dd {
+	margin: 2px 0 0;
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.wtyczk-wrap .wtyo-history-table tr.is-window td:first-child {
+	box-shadow: inset 3px 0 0 var(--wz-accent);
+}
+
+.wtyczk-wrap .wtyo-history-table tr.is-out .wtyo-price,
+.wtyczk-wrap .wtyo-history-table tr:has(.wtyo-out:checked) .wtyo-price {
+	color: var(--wz-muted);
+	text-decoration: line-through;
+}
+
+.wtyczk-wrap .wtyo-price {
+	font-weight: 600;
+}
+
+.wtyczk-wrap .wtyo-note {
+	display: block;
+	width: 100%;
+	max-width: 260px;
+	margin-top: 6px;
+}
+
+.wtyczk-wrap .wtyo-history-table tr:has(.wtyo-out:not(:checked)) .wtyo-note {
+	display: none;
+}
+
+.wtyczk-wrap .wtyo-save {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+	margin-top: 14px;
+}
+
+.wtyczk-wrap .wtyo-save .description {
+	flex: 1 1 320px;
+	max-width: 680px;
+	margin: 0;
+}
+
+.wtyczk-wrap .wtyo-add {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 12px;
+}
+
+.wtyczk-wrap .wtyo-add label {
+	display: block;
+	margin-bottom: 4px;
+	font-weight: 600;
+}
+
+.wtyczk-wrap .wtyo-add input[name="price"] {
+	width: 110px;
+}
+
+/* ---------------------------------------------------------------- box in the product */
+
+.wtyo-box-list {
+	margin: 0;
+}
+
+.wtyo-box-list li {
+	margin-bottom: 8px;
+}
